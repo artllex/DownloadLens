@@ -1,7 +1,7 @@
 # DownloadLens icon
 
 Original PNG copied without modification from the owner's private repository:
-https://github.com/Artllex/lens-icon-system/blob/main/DownloadLens.png
+https://github.com/artllex/lens-icon-system/blob/main/DownloadLens.png
 
 Git blob: `e800f137cf7843eb9676d0fc1d4b8522bcbe87ab`.
 

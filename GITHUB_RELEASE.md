@@ -14,7 +14,7 @@ Existing settings and extension/native-host identifiers are preserved. The exten
 ## Validation and limitations
 Automated standalone, both-order installation/removal, dispatcher and rollback tests passed. Full acceptance of hotkeys, ZIP and download routing in the user's real profile remains unverified.
 
-Windows Support uses privileged AutoConfig and Native Messaging, disables the AutoConfig sandbox (not web-content sandboxing), and operates independently of extension consent/removal. It is not signed or approved by Mozilla. See [Privacy](https://github.com/Artllex/DownloadLens/blob/main/PRIVACY.md). Unknown AutoConfig remains blocked.
+Windows Support uses privileged AutoConfig and Native Messaging, disables the AutoConfig sandbox (not web-content sandboxing), and operates independently of extension consent/removal. It is not signed or approved by Mozilla. See [Privacy](https://github.com/artllex/DownloadLens/blob/main/PRIVACY.md). Unknown AutoConfig remains blocked.
 
 ## Assets and SHA256
 The release includes the unsigned XPI, required Windows installer, readable reviewer source and SHA256SUMS.txt. Mozilla signing changes the XPI checksum; the signed artifact is not yet available here.

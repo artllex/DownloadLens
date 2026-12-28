@@ -2,7 +2,7 @@
 
 Firefox extension by **Arkadiusz Pajda (Artllex), 2026**.
 
-Canonical repository: https://github.com/Artllex/DownloadLens
+Canonical repository: https://github.com/artllex/DownloadLens
 
 The legacy extension ID `download-router@artllex`, native-host names and
 AutoConfig ownership markers are intentionally retained for upgrade compatibility.
@@ -66,9 +66,9 @@ the native protocol changes. Existing settings remain in Firefox extension stora
 ## Project split
 
 Extracted from the extension in ChatGPT-Workspace-Setup. Historical source:
-https://github.com/Artllex/ChatGPT-Workspace-Setup/commit/97229e4d53ab217d5fe5031e18450e7c79c349c1
+https://github.com/artllex/ChatGPT-Workspace-Setup/commit/97229e4d53ab217d5fe5031e18450e7c79c349c1
 New changes and extension releases belong here. The original repository and its
 published history are not deleted or rewritten.
 
-MIT license. [GitHub](https://github.com/Artllex) · [LinkedIn](https://www.linkedin.com/in/arkadiusz-pajda)
+MIT license. [GitHub](https://github.com/artllex) · [LinkedIn](https://www.linkedin.com/in/arkadiusz-pajda)
 
