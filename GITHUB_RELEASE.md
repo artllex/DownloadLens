@@ -19,6 +19,6 @@ Windows Support uses privileged AutoConfig and Native Messaging, disables the Au
 ## Assets and SHA256
 The release includes the unsigned XPI, required Windows installer, readable reviewer source and SHA256SUMS.txt. Mozilla signing changes the XPI checksum; the signed artifact is not yet available here.
 
-MIT. Arkadiusz Pajda · Artllex · 2026.
+MIT. Arkadiusz Pajda · artllex · 2026.
 
 

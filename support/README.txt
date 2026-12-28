@@ -1,4 +1,4 @@
-DownloadLens Support - Arkadiusz Pajda (Artllex)
+DownloadLens Support - Arkadiusz Pajda (artllex)
 
 DownloadLens Support 1.2.5: host, path synchronization and download actions.
 Install the extension XPI separately. ZIP extraction and confirmed permanent

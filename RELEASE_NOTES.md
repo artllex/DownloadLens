@@ -36,7 +36,7 @@
 
 # Download Pilot 1.2.9 — signing candidate (not published)
 
-By Arkadiusz Pajda (Artllex), 2026.
+By Arkadiusz Pajda (artllex), 2026.
 
 ## Highlights
 - Renames the product to Download Pilot and the companion to Download Pilot Support. Existing extension/native-host IDs, installation identity, settings and AutoConfig ownership markers are retained for upgrade compatibility.

@@ -21,7 +21,7 @@ const assert = require('assert');
   await page.locator('#aboutTitle').click();
   assert.equal(await page.locator('.about-card #privacyLink').innerText(),'Privacy');
   assert.equal(await page.locator('#privacyLink').getAttribute('href'),'privacy.html');
-  assert.match(await page.locator('.about-card .author').innerText(),/Arkadiusz Pajda.*Artllex.*2026/);
+  assert.match(await page.locator('.about-card .author').innerText(),/Arkadiusz Pajda.*artllex.*2026/);
   assert.equal(await page.locator('.about-links a').count(),3);
   assert.equal(await page.locator('#previewName, #previewDomain, .preview-box').count(),0);
   assert.equal(await page.locator('#supportDownload').innerText(),'Download Windows installer');

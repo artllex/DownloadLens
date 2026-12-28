@@ -1,6 +1,6 @@
 # Mozilla reviewer notes — DownloadLens 1.3.6
 
-Requested channel: public AMO listing. Windows desktop only. Extension ID: `download-router@artllex`. License: MIT. Author: Arkadiusz Pajda (Artllex).
+Requested channel: public AMO listing. Windows desktop only. Extension ID: `download-router@artllex`. License: MIT. Author: Arkadiusz Pajda (artllex).
 
 Support 1.2.6 uses one shared AutoConfig dispatcher with optional Firefox Enhancements 0.1.18. Both packages work alone or in either installation order. Recognized configurations are migrated with backups; disabled modules remain disabled. Unknown or modified configurations are preserved. No remote code is fetched. Automated lifecycle and rollback tests passed; interactive user-profile acceptance remains pending.
 
