@@ -21,10 +21,9 @@ Close Firefox and run `dist/DownloadLens-Support-Setup-1.2.7.exe` to update the
 Windows host and the browser integration. This also repairs a legacy host
 registration. Keep your existing folders and rules.
 
-`dist/DownloadLens-1.3.7.xpi` is unsigned. Load temporarily through
-Firefox `about:debugging` → This Firefox → Load Temporary Add-on, or reload the
-existing development extension. Do not uninstall the extension just to update it:
-uninstallation removes its stored settings. Existing native support is still required.
+Install DownloadLens 1.3.7 from [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/downloadlens/)
+or use the Mozilla-signed XPI in the [GitHub release](https://github.com/artllex/DownloadLens/releases/tag/v1.3.7).
+Update without uninstalling to preserve your settings. Windows Support is required for routing.
 
 Configuration backup has dedicated, visible Export and Import buttons. Import stages changes
 in the form; review destinations and Save to apply. Consent and activity are excluded.
@@ -69,8 +68,8 @@ handling. In PowerShell, run `./tests/host-sync.test.ps1` after building the hos
 and `./tests/firefox-integration.test.ps1` for isolated installer checks.
 The optional UI test requires Playwright and Microsoft Edge.
 
-The XPI is currently **unsigned**. Load it temporarily in `about:debugging`;
-normal permanent installation requires Mozilla signing. Signature checks are not bypassed.
+Local builds are unsigned and can be loaded temporarily in `about:debugging`.
+SHA256SUMS.txt covers the published Mozilla-signed XPI and the Windows installer and review source archive.
 The separate AutoConfig integration disables the AutoConfig sandbox, not the web-content sandbox.
 The extension ID remains `download-router@artllex`.
 Updating this extension does not require reinstalling Firefox Enhancements unless
