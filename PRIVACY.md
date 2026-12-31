@@ -1,6 +1,6 @@
 # DownloadLens — Privacy notice
 
-Updated 2026-09-13 for extension 1.3.4 and Windows Support 1.2.5.
+Updated for extension 1.3.7 and Windows Support 1.2.7.
 Author: Arkadiusz Pajda (artllex). Contact: https://github.com/artllex/DownloadLens/issues
 
 ## Extension
@@ -21,7 +21,16 @@ This is NOT a pure Native Messaging installer. It installs privileged Firefox Au
 
 This separately installed integration runs independently of extension consent, extension disablement and extension removal. It captures metadata for public downloads (including downloads not routed by the extension): original name, path, source URL and start time. The in-memory list is bounded to 512 records per browser session; its most recent snapshot is written to disk. Original-name metadata can remain until replaced by a later session's write or manually removed. Queue requests and the last synchronization result may also remain on disk. Requests older than 24 hours are ignored, not automatically erased. Private-download metadata is excluded from these disk records.
 
-Storage locations:
+The Windows component replaces blob/data URLs with an empty value before
+recording original names and move requests. These downloads are matched
+in the current public list by source type, start time and path. File size
+and last modification time are checked against the destination. Each v2
+request includes its creation time. A short-lived acknowledgement carries
+only a success flag. The extension stores the last destination and its
+confirmation status locally, and clears both on consent withdrawal.
+Updating does not erase existing records from earlier versions.
+
+Storage locations
 - `%LOCALAPPDATA%\Programs\DownloadRouterSupport\folders.xml` — existing/imported base-folder setting, if present.
 - `%LOCALAPPDATA%\Programs\ChatGPTFolderLauncher\sync-requests` — legacy shared metadata location: `original-names.json`, GUID-named relocation requests and `last-result.json`. This path does not require ChatGPT Workspace Setup to be installed.
 - Downloaded/extracted files live in user-selected folders; Firefox maintains its own history.

@@ -6,17 +6,38 @@ const pendingRoutes = new Map();
 let recentContext = null;
 const manualIntents = new Map();
 
-function recordActivity(stage, details = "") {
-  browser.storage.local.set({ lastActivity: { stage, details, at: new Date().toISOString() } }).catch(() => {});
+function recordActivity(stage, details = "", destination = "") {
+  const update = { lastActivity: { stage, details, at: new Date().toISOString() } };
+  // Keep the popup's path and its status together, even across concurrent downloads.
+  if (destination) {
+    update.lastDestination = destination;
+    update.lastDestinationStatus = stage;
+  }
+  const warning = ["!", "#d97706"];
   const badges = {
     context: ["C", "#64748b"],
     matched: ["→", "#2563eb"],
     moved: ["✓", "#10a37f"],
+    unchanged: ["✓", "#10a37f"],
+    unconfirmed: warning,
+    unavailable: warning,
+    legacy: warning,
     error: ["!", "#dc2626"]
   };
   if (badges[stage]) {
     browser.browserAction.setBadgeText({ text: badges[stage][0] });
     browser.browserAction.setBadgeBackgroundColor({ color: badges[stage][1] });
+  }
+  return browser.storage.local.set(update).catch(() => {});
+}
+
+function relocationStage(status) {
+  switch (status) {
+    case "synced": return "moved";
+    case "unchanged": return "unchanged";
+    case "unavailable": return "unavailable";
+    case undefined: return "legacy";
+    default: return "unconfirmed";
   }
 }
 
@@ -81,7 +102,7 @@ async function resolveRoute(download) {
   try {
     const referrer = LensRules.httpURL(download.referrer);
     const source = LensRules.httpURL(download.url);
-    const blobOrigin = String(download.url || "").startsWith("blob:") ? LensRules.httpURL(download.url.slice(5)) : "";
+    const blobOrigin = /^blob:/i.test(download.url || "") ? LensRules.httpURL(download.url.slice(5)) : "";
     if (recentContext && Date.now() - recentContext.capturedAt < 15000 &&
         (!download.url || [referrer, source, blobOrigin].some(url => url && new URL(url).hostname === recentContext.hostname))) {
       const capturedRoute = await routeFor(recentContext.hostname, recentContext.title);
@@ -103,6 +124,9 @@ async function resolveRoute(download) {
       return await routeFor("chatgpt.com", chatTab && chatTab.title);
     }
     if (referrer || source) return await routeFor(new URL(referrer || source).hostname, "");
+    // A blob may identify its own site even if no click or referrer was recorded.
+    // Use only its host for matching, never its payload or an unrelated tab title.
+    if (blobOrigin) return await routeFor(new URL(blobOrigin).hostname, "");
     // Opaque URLs must not inherit an unrelated active tab's website rule.
     if (download.url) return null;
     const tabs = await browser.tabs.query({ active: true, currentWindow: true });
@@ -179,8 +203,8 @@ browser.downloads.onChanged.addListener(async delta => {
       });
       if (!response || !response.ok) throw new Error(response && response.error ? response.error : "The native host rejected the download.");
       if (!await RouterPrivacy.allowed()) return;
-      await browser.storage.local.set({ lastDestination: response.destination || matches[0].filename });
-      recordActivity("moved", response.destination || matches[0].filename);
+      const destination = response.destination || matches[0].filename;
+      await recordActivity(relocationStage(response.syncStatus), destination, destination);
     }
   } catch (error) {
     if (!await RouterPrivacy.allowed()) return;
@@ -205,7 +229,7 @@ browser.storage.onChanged.addListener(async (changes, area) => {
     recentContext = null;
     pendingRoutes.clear();
     const values = await browser.storage.local.get(null);
-    await browser.storage.local.remove(Object.keys(values).filter(key => key.startsWith(KEY_PREFIX) || ["lastDestination", "lastActivity"].includes(key)));
+    await browser.storage.local.remove(Object.keys(values).filter(key => key.startsWith(KEY_PREFIX) || ["lastDestination", "lastDestinationStatus", "lastActivity"].includes(key)));
     await browser.browserAction.setBadgeText({ text: "" });
   }
 });

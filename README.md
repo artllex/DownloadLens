@@ -15,9 +15,13 @@ Filename rules take priority by default; Advanced offers a shared priority order
 Includes PL/EN settings, combined filename/website conditions,
 and a switch for the built-in ChatGPT rule. Existing settings retain their precedence.
 
-## DownloadLens 1.3.6
+## DownloadLens 1.3.7 and Windows Support 1.2.7
 
-`dist/DownloadLens-1.3.6.xpi` is unsigned; Mozilla public-listing submission is a separate process. Load temporarily through
+Close Firefox and run `dist/DownloadLens-Support-Setup-1.2.7.exe` to update the
+Windows host and the browser integration. This also repairs a legacy host
+registration. Keep your existing folders and rules.
+
+`dist/DownloadLens-1.3.7.xpi` is unsigned. Load temporarily through
 Firefox `about:debugging` → This Firefox → Load Temporary Add-on, or reload the
 existing development extension. Do not uninstall the extension just to update it:
 uninstallation removes its stored settings. Existing native support is still required.
@@ -34,26 +38,35 @@ Automatic routing never cancels/re-downloads files. Completed blob/data files ca
 still match filename rules or a verified source context, without passing their opaque
 URL payload to the native host. Other URL schemes are left untouched.
 
-Automated logic/UI checks passed; real Firefox + native-host acceptance is pending.
+For each relocated file, the Windows host waits up to four seconds for a
+matching Firefox confirmation. An amber badge means that the file was saved
+but the new location could not be confirmed. Use the toolbar popup to show
+the latest saved file in Explorer. An older host cannot confirm updates.
+The panel and Library use the new path for matching public downloads.
+Firefox may omit generated blob/data entries after restart. We do not add
+synthetic history entries or rewrite unrelated past downloads.
 
 This repository owns the extension **and its Windows native host / AutoConfig integration**.
 Install DownloadLens Support, then the separate XPI. Firefox Enhancements is
 not required for routing or the extension's Explorer reveal button.
 
-Support 1.2.6 includes ZIP extraction and confirmed file deletion in the native
+Support 1.2.7 includes ZIP extraction and confirmed file deletion in the native
 panel and Library, as well as its own Firefox AutoConfig module for native
 download-path synchronization and pre-collision filename capture. It adds no
 unrelated browser features and does not require Firefox Enhancements. Close Firefox
 before installation; UAC is required only for integration in its program directory.
-Firefox Enhancements 0.1.18 can run alongside Support 1.2.6 using cooperative
+Firefox Enhancements 0.1.18 can run alongside Support 1.2.7 using cooperative
 loaders. Unknown or incompatible AutoConfig is rejected without overwriting it.
 Build the support installer with
 `Build-Support.ps1 -Compiler <path-to-ISCC.exe>`. See `support/README.txt`.
 
 ## Build and test
 
-Run `Build.ps1` in PowerShell to create `dist/DownloadLens-1.3.6.xpi`.
+Run `Build.ps1` in PowerShell to create `dist/DownloadLens-1.3.7.xpi`.
 Run `node tests/firefox-extension.test.js` and `node tests/filename-rules.test.js`.
+Run `node tests/location-sync.test.cjs` for path matching, retries and collision
+handling. In PowerShell, run `./tests/host-sync.test.ps1` after building the host
+and `./tests/firefox-integration.test.ps1` for isolated installer checks.
 The optional UI test requires Playwright and Microsoft Edge.
 
 The XPI is currently **unsigned**. Load it temporarily in `about:debugging`;

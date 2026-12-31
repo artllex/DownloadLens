@@ -1,24 +1,14 @@
-# DownloadLens 1.3.6
+# DownloadLens 1.3.7
 
-Adds a dedicated configuration backup section. Export rules and preferences to a JSON file, then import them into DownloadLens on another computer. Consent and download history are deliberately excluded.
+Open a moved download or show it in its new folder directly from the Firefox Downloads panel and Library. This update fixes path tracking for generated files, repeated filenames and redirects. A warning appears if Firefox cannot confirm the new path.
 
-Includes DownloadLens Support 1.2.6 with shared AutoConfig v2 for Firefox Enhancements 0.1.18.
+## Install on Windows
+1. Close Firefox and run [DownloadLens Support 1.2.7](https://github.com/artllex/DownloadLens/releases/download/v1.3.7/DownloadLens-Support-Setup-1.2.7.exe). Update Support even if an earlier version is installed. It repairs the legacy host registration and preserves Firefox Enhancements.
+2. Use [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/downloadlens/) for permanent installation once Mozilla approves this version. The XPI attached here is unsigned and intended for temporary testing through `about:debugging`.
+3. Review the local data transfer choice in the extension and configure your rules. Existing rules and the extension ID remain compatible.
 
-## Install
-1. Close Firefox and install DownloadLens-Support-Setup-1.2.6.exe.
-2. Install the Firefox extension from Mozilla Add-ons when approved. The XPI here is unsigned pending review; use about:debugging only for temporary testing.
-3. Optional: install Firefox Enhancements 0.1.18. Do not reactivate old disabled loaders.
+Support installs a native host and privileged Firefox AutoConfig integration. It disables the AutoConfig sandbox and records local metadata for public downloads independently of extension consent. See [Privacy](https://github.com/artllex/DownloadLens/blob/v1.3.7/PRIVACY.md) before installing.
 
-Existing settings and extension/native-host identifiers are preserved. The extension change updates the installer link; routing rules and permissions are unchanged.
+The fix applies to new downloads. Firefox may omit generated blob and data entries after restart. The release includes the review source archive and SHA256SUMS.txt.
 
-## Validation and limitations
-Automated standalone, both-order installation/removal, dispatcher and rollback tests passed. Full acceptance of hotkeys, ZIP and download routing in the user's real profile remains unverified.
-
-Windows Support uses privileged AutoConfig and Native Messaging, disables the AutoConfig sandbox (not web-content sandboxing), and operates independently of extension consent/removal. It is not signed or approved by Mozilla. See [Privacy](https://github.com/artllex/DownloadLens/blob/main/PRIVACY.md). Unknown AutoConfig remains blocked.
-
-## Assets and SHA256
-The release includes the unsigned XPI, required Windows installer, readable reviewer source and SHA256SUMS.txt. Mozilla signing changes the XPI checksum; the signed artifact is not yet available here.
-
-MIT. Arkadiusz Pajda · artllex · 2026.
-
-
+MIT · Arkadiusz Pajda · artllex · 2026

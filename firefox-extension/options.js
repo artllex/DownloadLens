@@ -8,7 +8,7 @@ const api = typeof browser !== "undefined" ? browser : {
 };
 const translations = {
 pl: {
-  supportTitle: "Komponent wsparcia — Windows", supportDescription: "Jest wymagany do przekierowywania plików do wybranych folderów. Dodaje też obsługę ZIP i aktualizację lokalizacji w panelu pobierania Firefoxa.", supportDownload: "Pobierz instalator Windows", supportNote: "Instalator pobierzesz z GitHuba. Jeśli komponent już działa, nie musisz go ponownie instalować. Szczegóły integracji znajdziesz w sekcji Prywatność.",
+  supportTitle: "Komponent wsparcia — Windows", supportDescription: "Jest wymagany do przekierowywania plików do wybranych folderów. Dodaje też obsługę ZIP i aktualizację lokalizacji w panelu pobierania Firefoxa.", supportDownload: "Wydania na GitHubie", supportNote: "W sekcji Assets wybierz instalator DownloadLens-Support-Setup. Potwierdzanie aktualizacji ścieżki wymaga wersji 1.2.7 lub nowszej.",
   advancedTitle: "Zaawansowane", priorityTitle: "Kolejność reguł", priorityHint: "Pierwsza pasująca reguła wygrywa. Zmiana kolejności jest opcjonalna.",
   templateHint: "W folderach możesz używać: {domain}, {year}, {month}.", resetPriority: "Przywróć standardową kolejność",
   backupTitle: "Kopia konfiguracji", backupDescription: "Zapisz reguły i preferencje do pliku JSON albo wczytaj je na innym komputerze.", exportSettings: "Zapisz do pliku…", importSettings: "Importuj z pliku…", confirmImport: "Wczytaj do formularza", cancelImport: "Anuluj",
@@ -39,6 +39,10 @@ pl: {
   activity_matched: "dopasowano regułę",
   activity_unmatched: "brak pasującej reguły",
   activity_moved: "plik przeniesiony",
+  activity_unchanged: "plik już był w wybranym folderze",
+  activity_unconfirmed: "plik zapisany. Firefox nie potwierdził zmiany lokalizacji.",
+  activity_unavailable: "plik zapisany. Nie udało się przekazać nowej lokalizacji do Firefoxa.",
+  activity_legacy: "plik zapisany. Zaktualizuj DownloadLens Support do wersji 1.2.7 lub nowszej, aby potwierdzać zmianę lokalizacji.",
   activity_error: "błąd",
   addRoute: "+ Dodaj portal",
   emptyState: "Nie dodano jeszcze żadnych portali.",
@@ -52,7 +56,7 @@ pl: {
   hostError: "Sprawdź zgodę w sekcji Prywatność i zainstaluj DownloadLens Support."
 },
 en: {
-  supportTitle: "Support component — Windows", supportDescription: "Required to route files to your chosen folders. It also adds ZIP actions and updates file locations in Firefox’s download panel.", supportDownload: "Download Windows installer", supportNote: "The installer is hosted on GitHub. If support already works, you do not need to reinstall it. See Privacy for integration details.",
+  supportTitle: "Support component — Windows", supportDescription: "Required to route files to your chosen folders. It also adds ZIP actions and updates file locations in Firefox’s download panel.", supportDownload: "Releases on GitHub", supportNote: "Under Assets, select the DownloadLens-Support-Setup installer. Path update confirmation requires version 1.2.7 or later.",
   advancedTitle: "Advanced", priorityTitle: "Rule order", priorityHint: "The first matching rule wins. Changing this order is optional.",
   templateHint: "Folder variables: {domain}, {year}, {month}.", resetPriority: "Restore default order",
   backupTitle: "Configuration backup", backupDescription: "Save rules and preferences to a JSON file, or import them on another computer.", exportSettings: "Save to file…", importSettings: "Import from file…", confirmImport: "Load into form", cancelImport: "Cancel",
@@ -83,6 +87,10 @@ en: {
   activity_matched: "route matched",
   activity_unmatched: "no matching route",
   activity_moved: "file moved",
+  activity_unchanged: "file already in the selected folder",
+  activity_unconfirmed: "file saved. Firefox did not confirm the new location.",
+  activity_unavailable: "file saved. The new location could not be sent to Firefox.",
+  activity_legacy: "file saved. Update DownloadLens Support to 1.2.7 or later to confirm path updates.",
   activity_error: "error",
   addRoute: "+ Add website",
   emptyState: "No website routes have been added yet.",

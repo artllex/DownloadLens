@@ -1,4 +1,4 @@
-# Artllex shared AutoConfig protocol v2. Keep this file identical in both packages.
+# Artllex shared AutoConfig protocol v2.
 $script:ArtllexLoader = @'
 // Artllex shared AutoConfig v2
 (function () {
@@ -102,6 +102,13 @@ function Invoke-ArtllexAutoConfig {
         if(!($key -eq $Product -and $Action -eq 'Install') -and !(Test-Path -LiteralPath $pref)) {continue}
         $active++
         $cfg=Join-Path $Root $d.cfg
+        # A newer peer can own additional modules. An already migrated
+        # installation needs no writes to the peer's files or ownership record.
+        if ($key -ne $Product -and (Test-Path -LiteralPath $shared) -and
+            (Test-Path -LiteralPath $cfg) -and
+            (Select-String -LiteralPath $pref -SimpleMatch 'pref("general.config.filename", "artllex.cfg");' -Quiet)) {
+            continue
+        }
         if(!$writes.ContainsKey($cfg)) {
             if(!(Test-Path -LiteralPath $cfg)) {throw "Active module missing: $cfg"}
             $writes[$cfg]=[Text.Encoding]::UTF8.GetBytes((Convert-ArtllexModule ([IO.File]::ReadAllText($cfg))))
@@ -110,6 +117,11 @@ function Invoke-ArtllexAutoConfig {
         $text=$header+"`n"+'pref("general.config.filename", "artllex.cfg");'+"`n"+'pref("general.config.obscure_value", 0);'+"`n"+'pref("general.config.sandbox_enabled", false);'+"`n"
         $writes[$pref]=[Text.Encoding]::UTF8.GetBytes($text)
         $hashes=@{}
+        if ($key -ne $Product -and $states[$key]) {
+            foreach ($member in $states[$key].hashes.PSObject.Properties) {
+                $hashes[$member.Name]=$member.Value
+            }
+        }
         foreach($p in @($d.files | ForEach-Object {Join-Path $Root $_}) + @($pref)) {
             if($writes.ContainsKey($p)) {
                 $sha=[Security.Cryptography.SHA256]::Create()

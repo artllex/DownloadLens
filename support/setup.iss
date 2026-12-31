@@ -1,7 +1,7 @@
 [Setup]
 AppId=Artllex.DownloadRouter.Support
 AppName=DownloadLens Support
-AppVersion=1.2.6
+AppVersion=1.2.7
 SetupIconFile=..\assets\DownloadLens.ico
 UninstallDisplayIcon={app}\FirefoxDownloadHost.exe
 AppPublisher=Arkadiusz Pajda (artllex)
@@ -15,7 +15,7 @@ MinVersion=10.0
 WizardStyle=modern
 LanguageDetectionMethod=none
 OutputDir=..\dist
-OutputBaseFilename=DownloadLens-Support-Setup-1.2.6
+OutputBaseFilename=DownloadLens-Support-Setup-1.2.7
 Compression=lzma2
 SolidCompression=yes
 CloseApplications=no
@@ -45,7 +45,7 @@ begin
   end;
   Result := S;
 end;
-procedure RegisterHost(Root: Integer; Suffix: String);
+procedure BackupHost(Root: Integer; Suffix: String);
 var Previous, Backup: String;
 begin
   Backup := ExpandConstant('{app}\previous-' + Suffix + '.txt');
@@ -54,6 +54,9 @@ begin
     RegQueryStringValue(Root, HostKey, '', Previous);
     if not SaveStringToFile(Backup, Previous, False) then RaiseException('Cannot back up host registration.');
   end;
+end;
+procedure RegisterHost(Root: Integer);
+begin
   if not RegWriteStringValue(Root, HostKey, '', ExpandConstant('{app}\firefox-native-host.json')) then RaiseException('Cannot register host.');
 end;
 procedure RestoreHost(Root: Integer; Suffix: String);
@@ -62,10 +65,23 @@ begin
   if RegQueryStringValue(Root, HostKey, '', Current) and
     (CompareText(Current, ExpandConstant('{app}\firefox-native-host.json')) = 0) then begin
     if LoadStringFromFile(ExpandConstant('{app}\previous-' + Suffix + '.txt'), Previous) then begin
-      if (Previous <> '') and FileExists(String(Previous)) then
+      if (Previous <> '') and (CompareText(String(Previous), Current) <> 0) and FileExists(String(Previous)) then
         RegWriteStringValue(Root, HostKey, '', String(Previous))
       else RegDeleteValue(Root, HostKey, '');
     end;
+  end;
+end;
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var ExitCode: Integer;
+begin
+  Result := '';
+  if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+      '-NoProfile -NonInteractive -Command "if (Get-Process -Name firefox -ErrorAction SilentlyContinue) { exit 1 } else { exit 0 }"',
+      '', SW_HIDE, ewWaitUntilTerminated, ExitCode) or (ExitCode <> 0) then begin
+    if ActiveLanguage = 'polish' then
+      Result := 'Zamknij wszystkie okna i procesy Firefoxa, a następnie ponów próbę. Pliki nie zostały zmienione.'
+    else
+      Result := 'Close all Firefox windows and processes, then retry. No files have been changed.';
   end;
 end;
 procedure InitializeWizard;
@@ -76,7 +92,7 @@ begin
     WizardForm.WelcomeLabel2.Caption := 'DownloadLens: path synchronization, ZIP extraction and file deletion in the panel and Library. Close Firefox. AutoConfig integration requires UAC approval. Install the extension XPI separately.';
 end;
 procedure CurStepChanged(CurStep: TSetupStep);
-var Settings, Legacy, Temp, Manifest: String; ResultCode: Integer; Detail: AnsiString;
+var Settings, Legacy, Manifest: String; ResultCode: Integer; Detail: AnsiString;
 begin
   if CurStep = ssPostInstall then begin
     if not Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'), '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\Run-Firefox-Configuration.ps1') + '"', ExpandConstant('{app}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) then RaiseException('Cannot start Firefox integration.');
@@ -89,15 +105,18 @@ begin
     Legacy := ExpandConstant('{localappdata}\Programs\ChatGPTFolderLauncher\folders.xml');
     if not FileExists(Settings) then begin
       if FileExists(Legacy) then begin
-        if not FileCopy(Legacy, Settings, False) then RaiseException('Cannot import folder settings.');
+        if not CopyFile(Legacy, Settings, False) then RaiseException('Cannot import folder settings.');
       end;
     end;
     Manifest := '{"name":"com.artllex.download_router","description":"DownloadLens Support","path":"' +
       Escape(ExpandConstant('{app}\FirefoxDownloadHost.exe'), True) +
       '","type":"stdio","allowed_extensions":["download-router@artllex"]}';
     if not SaveStringToFile(ExpandConstant('{app}\firefox-native-host.json'), Manifest, False) then RaiseException('Cannot save manifest.');
-    RegisterHost(HKCU32, '32');
-    if IsWin64 then RegisterHost(HKCU64, '64');
+    { HKCU views may be shared. Read both before registering either one. }
+    BackupHost(HKCU32, '32');
+    if IsWin64 then BackupHost(HKCU64, '64');
+    RegisterHost(HKCU32);
+    if IsWin64 then RegisterHost(HKCU64);
   end;
 end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

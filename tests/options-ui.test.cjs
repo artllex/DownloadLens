@@ -7,7 +7,7 @@ const assert = require('assert');
   const page = await browser.newPage({viewport:{width:1100,height:1000}});
   const errors=[]; page.on('pageerror',e=>errors.push(String(e)));
   await page.addInitScript(() => {
-    window.saved = {localDataConsent:{version:1,accepted:true},routes:[{domain:'example.com',folder:'D:\\Portal'}],filenameRules:[],language:'en'};
+    window.saved = {localDataConsent:{version:1,accepted:true},routes:[{domain:'example.com',folder:'D:\\Portal'}],filenameRules:[],language:'en',lastActivity:{stage:'unconfirmed',details:'D:\\Portal\\file.txt'}};
     window.browser = {
       i18n:{getUILanguage:()=> 'pl-PL'},
       storage:{local:{get:async defaults=>({...defaults,...window.saved}),set:async values=>Object.assign(window.saved,values)}},
@@ -24,9 +24,12 @@ const assert = require('assert');
   assert.match(await page.locator('.about-card .author').innerText(),/Arkadiusz Pajda.*artllex.*2026/);
   assert.equal(await page.locator('.about-links a').count(),3);
   assert.equal(await page.locator('#previewName, #previewDomain, .preview-box').count(),0);
-  assert.equal(await page.locator('#supportDownload').innerText(),'Download Windows installer');
-  assert.match(await page.locator('#supportDownload').getAttribute('href'),/^https:\/\/github.com\/artllex\/DownloadLens\/releases\/download\/v1\.3\.4\/.*\.exe$/);
+  assert.equal(await page.locator('#supportDownload').innerText(),'Releases on GitHub');
+  assert.equal(await page.locator('#supportDownload').getAttribute('href'),'https://github.com/artllex/DownloadLens/releases/latest');
+  assert.match(await page.locator('#supportNote').innerText(),/DownloadLens-Support-Setup.*1\.2\.7/);
   assert.match(await page.locator('#supportDescription').innerText(),/Required/);
+  assert.match(await page.locator('#lastActivity').innerText(),/Firefox did not confirm/);
+  assert.equal(await page.locator('#activityDetails').innerText(),'D:\\Portal\\file.txt');
   let rows = page.locator('.name-rule');
   await rows.nth(0).locator('.domain').fill('*.zip');
   await rows.nth(0).locator('.folder').fill('D:\\Archives');
@@ -52,7 +55,8 @@ const assert = require('assert');
   assert.equal(await page.locator('#namesTitle').innerText(),'Reguły nazw plików');
   assert.equal(await page.locator('#privacyLink').innerText(),'Prywatność');
   assert.equal(await page.locator('#aboutTitle').innerText(),'O rozszerzeniu');
-  assert.equal(await page.locator('#supportDownload').innerText(),'Pobierz instalator Windows');
+  assert.equal(await page.locator('#supportDownload').innerText(),'Wydania na GitHubie');
+  assert.match(await page.locator('#lastActivity').innerText(),/Firefox nie potwierdził/);
   assert.equal(await page.locator('.advanced-card').getAttribute('open'),null);
   await page.locator('#advancedTitle').click();
   assert.equal(await page.locator('#priorityRules .priority-row').count(),4);
@@ -71,12 +75,16 @@ const assert = require('assert');
   assert.equal((await page.evaluate(()=>saved.filenameRules))[0].pattern,'*.pdf');
   assert.equal(await page.evaluate(()=>saved.localDataConsent.accepted),true);
   await page.locator('#importFile').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{broken')});
+  // File.text() completes asynchronously after the input change event.
+  await page.locator('#backupStatus').filter({hasText:/Invalid/}).waitFor({timeout:5000});
   assert.match(await page.locator('#backupStatus').innerText(),/Invalid/);
   assert.equal(await rows.nth(0).locator('.domain').inputValue(),'*.pdf');
   const downloadEvent=page.waitForEvent('download');
   await page.locator('#exportSettings').click();
   assert.equal((await downloadEvent).suggestedFilename(),'DownloadLens-settings.json');
-  await page.screenshot({path:path.resolve(__dirname,'options-filename-rules.png'),fullPage:true});
+  if (process.env.DOWNLOADLENS_UI_SCREENSHOT) {
+    await page.screenshot({path:process.env.DOWNLOADLENS_UI_SCREENSHOT,fullPage:true});
+  }
   await page.setViewportSize({width:480,height:900});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);

@@ -1,7 +1,8 @@
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Drawing
 $root=Split-Path $PSScriptRoot
-foreach($relative in @('support\FirefoxDownloadHost.exe','dist\DownloadLens-Support-Setup-1.2.5.exe')) {
+$version=(Select-String -LiteralPath (Join-Path $root 'support\setup.iss') -Pattern '^AppVersion=(.+)$').Matches[0].Groups[1].Value
+foreach($relative in @('support\FirefoxDownloadHost.exe',"dist\DownloadLens-Support-Setup-$version.exe")) {
   $icon=[System.Drawing.Icon]::ExtractAssociatedIcon((Join-Path $root $relative))
   if(!$icon) {throw "Missing icon: $relative"}
   $actual=$icon.ToBitmap()
