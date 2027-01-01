@@ -1,7 +1,7 @@
 # DownloadLens — Privacy notice
 
 Updated for extension 1.3.7 and Windows Support 1.2.7.
-Author: Arkadiusz Pajda (artllex). Contact: https://github.com/artllex/DownloadLens/issues
+Author: artllex - Arkadiusz Pajda (artllex). Contact: https://github.com/artllex/DownloadLens/issues
 
 ## Extension
 

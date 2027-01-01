@@ -1,3 +1,4 @@
+/* artllex - Arkadiusz Pajda */
 :root { color-scheme: light dark; font: 14px "Segoe UI", system-ui, sans-serif; }
 body { margin: 0; min-width: 340px; background: Canvas; color: CanvasText; }
 main { padding: 16px; }

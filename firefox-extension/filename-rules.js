@@ -1,3 +1,4 @@
+// artllex - Arkadiusz Pajda
 "use strict";
 // Simple whole-filename glob, not a regular expression. Linear-space matching.
 function filenameMatches(pattern, filename) {
