@@ -1,4 +1,4 @@
-// artllex - Arkadiusz Pajda
+// artllex – Arkadiusz Pajda
 "use strict";
 
 const HOST = "com.artllex.download_router";

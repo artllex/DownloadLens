@@ -1,6 +1,6 @@
 # DownloadLens
 
-Firefox extension by **artllex - Arkadiusz Pajda**.
+Firefox extension by **artllex – Arkadiusz Pajda**.
 
 Canonical repository: https://github.com/artllex/DownloadLens
 
